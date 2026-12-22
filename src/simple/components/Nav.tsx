@@ -62,7 +62,7 @@ const Nav = ({ active }: { active: SectionId }) => {
 						{"> "}
 					</span>
 					<span className="relative inline-block -translate-x-6 transition ease-steps-10 group-hover:translate-x-0">
-						{isMobile ? "Switch View" : "Switch to Desktop View"}
+						{isMobile ? "Launch" : "Launch RedaOS"}
 					</span>
 				</a>
 				<Dropdown
