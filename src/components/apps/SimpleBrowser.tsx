@@ -11,7 +11,7 @@ const SimpleBrowser = () => {
 
 	useEffect(() => {
 		setTitle?.("Simple Site");
-		window.location.assign("/simwple/");
+		window.location.assign("/simple/");
 	}, [setTitle]);
 
 	return (

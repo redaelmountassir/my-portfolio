@@ -1,0 +1,50 @@
+---
+order: 4
+org: University of Pennsylvania
+roles:
+    - Mechanical Designer and Analyst
+date: '2026-12-07'
+tags:
+    - SolidWorks
+    - Python
+    - Structural Analysis
+    - Finite Element Analysis
+    - Material Testing
+    - MDF
+    - Fabrication
+categories:
+    - Mechanical Engineering
+    - Structural Design
+description: >-
+    As part of a three-person MEAM 2470 team, I helped design, analyze, build,
+    and test an 8 ft suspension bridge under strict geometry, material, and
+    cost constraints. We tensile-tested MDF and kite twine, then used the
+    measured properties in a Python model to estimate cable forces,
+    elongation, tower loads, and safety factors across the permitted target
+    heights. I used SolidWorks design and buckling analysis to evaluate the
+    MDF towers, and the final design was laser-cut, assembled, and tested.
+
+    The bridge supported five 500 g loads without cable failure or roadway
+    contact. At the 16 in target, the loaded cable measured 11.5 in and the
+    towers bowed toward the span. Comparing this result with the idealized
+    model highlighted how cable slack, knot behavior, and tower deflection
+    affect a real structure. The project showcases a complete mechanical
+    engineering process—from material characterization and analytical
+    modeling to design, fabrication, testing, and evidence-based iteration.
+showcases:
+    - src: bridge_render.png
+      alt: SolidWorks Visualize rendering of the suspension bridge design, with two towers, a sagging cable, and the roadway.
+      caption: Final tower and bridge geometry rendered in SolidWorks Visualize
+    - src: tower_deflection.png
+      alt: Side view of a loaded MDF tower bowing toward the center of the bridge.
+      caption: Observed tower deflection informed the next design iteration
+    - src: buckling_fea.png
+      alt: Finite element buckling analysis shows the suspension-bridge tower deformation and load factor.
+      caption: SolidWorks buckling analysis with cable restraint represented in the model
+    - src: loaded_bridge.png
+      alt: The assembled suspension bridge carries five test weights during the demonstration.
+      caption: "Full-load test: the bridge carried five 500 g masses without contacting the roadway"
+    - src: analysis_results.png
+      alt: Python model plots show the loaded cable profile and force balance for the bridge.
+      caption: Numerical model outputs used to evaluate cable geometry and tower loading
+

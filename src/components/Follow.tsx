@@ -29,7 +29,7 @@ const Follow = () => {
 				<SmartImage
 					alt=""
 					src={glassImg}
-					className="pointer-events-none z-1 size-20 -translate-x-1/2 -translate-y-1/2"
+					className="pointer-events-none filter drop-shadow-[4px_4px_0_var(--tw-shadow-color)] shadow-black-primary/10 z-1 size-20 -translate-x-1/2 -translate-y-1/2"
 				/>
 			</motion.div>
 		</div>

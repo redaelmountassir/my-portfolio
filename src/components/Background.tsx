@@ -50,21 +50,23 @@ const Background = ({ symbol }: { symbol?: SymbolName }) => {
 							draggable="false"
 						/>
 					)}
-					<motion.div
-						initial={{ x: 0 }}
-						animate={reducedMotion ? { x: 0 } : { x: -95 }}
-						transition={
-							reducedMotion
-								? { duration: 0 }
-								: {
-										repeat: Infinity,
-										duration: 2,
-										ease: "linear",
-									}
-						}
-						className="absolute bottom-0 left-0 box-content h-36 w-full bg-contain pl-24"
-						style={{ backgroundImage: `url("${tileImg.src}")` }}
-					/>
+					<div className="absolute bottom-0 left-0 h-72 w-full overflow-hidden">
+						<motion.div
+							initial={{ x: 0 }}
+							animate={reducedMotion ? { x: 0 } : { x: -144 }}
+							transition={
+								reducedMotion
+									? { duration: 0 }
+									: {
+											repeat: Infinity,
+											duration: 10,
+											ease: "linear",
+										}
+							}
+							className="absolute top-0 left-0 box-content h-full w-[calc(100%+48px)] bg-contain pl-24"
+							style={{ backgroundImage: `url("${tileImg.src}")` }}
+						/>
+					</div>
 					<SmartImage
 						src={triangleImg}
 						alt=""
