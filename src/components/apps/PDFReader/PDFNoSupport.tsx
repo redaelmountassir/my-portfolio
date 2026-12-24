@@ -1,14 +1,9 @@
 import { motion } from "motion/react";
-import { useState } from "react";
 import columnImg from "../../../assets/images/column.png";
 import dolphinImg from "../../../assets/images/dolphin.png";
-import throbberGif from "../../../assets/images/throbber.gif";
-import { cn } from "../../../utils";
 import SmartImage from "../../SmartImage";
 
 const PDFNoSupport = () => {
-	const [dowloaded, setDowloaded] = useState(false);
-
 	return (
 		<div className="relative size-full overflow-hidden bg-black-primary">
 			<p
@@ -36,27 +31,13 @@ const PDFNoSupport = () => {
 				))}
 			</p>
 			<a
-				href="./resume.pdf"
-				download="resume.pdf"
-				aria-label={
-					dowloaded ? "Downloading resume" : "Download resume"
-				}
-				aria-busy={dowloaded}
-				className={cn(
-					"absolute top-1/2 left-1/2 z-1 flex h-16 w-44 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-2 bg-black-primary text-lg text-white-primary transition-[width,height,background-color,color] ease-out hover:bg-white-primary hover:text-black-primary focus-visible:bg-white-primary focus-visible:text-black-primary",
-					dowloaded && "size-28",
-				)}
-				onClick={() => !dowloaded && setDowloaded(true)}
+				href="https://drive.google.com/file/d/1STJW0OAkLnxDQ1MSSFybhIz-aT0fpYWQ/view?usp=sharing"
+				target="_blank"
+				rel="noreferrer"
+				aria-label="Open resume"
+				className="absolute top-1/2 left-1/2 z-1 flex h-16 w-44 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-2 bg-black-primary text-lg text-white-primary transition-[width,height,background-color,color] ease-out hover:bg-white-primary hover:text-black-primary focus-visible:bg-white-primary focus-visible:text-black-primary"
 			>
-				{dowloaded ? (
-					<img
-						src={throbberGif}
-						alt=""
-						className="w-16"
-					/>
-				) : (
-					"Tap to download"
-				)}
+				Open resume
 			</a>
 			<SmartImage
 				src={columnImg}

@@ -27,12 +27,16 @@ const desktopItems = (() => {
 })();
 
 const aboutFile = desktopItems.find(item => item.name === "about_me");
+const resumeFile = desktopItems.find(item => item.name === "resume");
 const contactFile = desktopItems.find(item => item.name === "Contact");
 
 export const projects = projectFiles.filter(isMediaFile);
 
 export const aboutWindow: WindowData | undefined = aboutFile
 	? { id: 100, sysObj: aboutFile, type: "TextEditor" }
+	: undefined;
+export const resumeWindow: WindowData | undefined = resumeFile
+	? { id: 102, sysObj: resumeFile, type: "PDFReader" }
 	: undefined;
 export const contactWindow: WindowData | undefined = contactFile
 	? { id: 101, sysObj: contactFile, type: "Contact" }

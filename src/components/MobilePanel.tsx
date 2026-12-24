@@ -236,7 +236,7 @@ const MobilePanel = () => {
 						state={fancyText}
 						title={SETTING_DETAILS.fancyText}
 					>
-						Fancy Text
+						Pixel Font
 					</ToggleBtn>
 					<ToggleBtn
 						setter={setFullscreen}

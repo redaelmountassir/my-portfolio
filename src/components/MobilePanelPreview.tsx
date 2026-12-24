@@ -30,13 +30,13 @@ const MobilePanelPreview = ({ now, volume, settingsReveal, setPanelOpen }: Mobil
 			batteryRef?.removeEventListener("levelchange", updateBattery);
     }, []);
 
-    return 			<motion.div
+    return 	<motion.div
 				style={{
 					pointerEvents: useTransform(settingsReveal, val =>
 						val == 1 ? "none" : "auto",
 					),
 				}}
-				className="fixed top-0 flex w-full cursor-grab touch-none items-center gap-2 p-2 px-4 text-white-primary short:p-4"
+				className="fixed top-0 flex w-full cursor-grab border-b-2 touch-none items-center gap-2 p-2 px-4 text-white-primary short:p-4"
 				drag
 				dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
 				dragElastic={0}

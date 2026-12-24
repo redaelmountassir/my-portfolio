@@ -252,7 +252,7 @@ const TaskbarContents = () => {
 							setter={setFancyText}
 							title={SETTING_DETAILS.fancyText}
 						>
-							Fancy Text
+							Pixel Font
 						</Toggle>
 						<Toggle
 							state={flicker}

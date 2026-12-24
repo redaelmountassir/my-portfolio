@@ -19,10 +19,18 @@ const MobileTaskbar = () => {
 		]),
 	);
 	const windows = useSystemStore(state => state.windows.length);
-
+	const showTaskbarBackdrop =
+		windowOpen?.sysObj.name === "about_me" ||
+		windowOpen?.sysObj.name === "resume";
 	return (
 		<>
 			<MobilePanel />
+			{showTaskbarBackdrop && (
+				<div
+					aria-hidden
+					className="pointer-events-none fixed inset-x-0 bottom-0 z-0 h-36 bg-linear-to-t from-black-primary via-black-primary/80 to-transparent"
+				/>
+			)}
 			<motion.nav
 				aria-label="Mobile navigation"
 				className="fixed bottom-0 w-full p-0 font-bold short:px-4 short:py-2"
