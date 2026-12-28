@@ -1,3 +1,6 @@
+# Welcome to My Portfolio
+This is just the original Python rendition, not the hosted site. To see the hosted site, check out (pun not intended) the `vite-refactor` branch. `refactor` is also available for those interested in the once-Gatsby version.
+
 ## To Setup (Linux):
 
 1. python3 -m venv env
