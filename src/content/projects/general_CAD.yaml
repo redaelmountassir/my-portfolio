@@ -33,7 +33,7 @@ showcases:
     - src: stress.png
       alt: A heatmap shows vertical stress in the tension strap and highlights the minimum and maximum values.
       caption: FEA vertical stress analysis with the points of min and max stress highlighted and heatmap legend
-    - src: assembly_drawing.png
+    - src: assembly_drawing.jpg
       alt: The crab assembly drawing includes an exploded view, multi-angle views, and a bill of materials.
       caption: Crab assembly drawing with exploded view, multi-angle view, and bill of materials
     - src: mug.png

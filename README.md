@@ -16,6 +16,9 @@ The deck is written to `output/engineering-portfolio.pptx`. Project text is
 loaded from `src/content/projects/`, and local PNG/JPG/JPEG showcase images are
 embedded in project gallery slides. Video showcases are skipped with a message.
 The cover and every slide footer link to `https://redaos.netlify.app`.
+Shared slide decoration lives in the `PORTFOLIO_MASTER` theme in the generator.
+The footer uses PowerPoint's slide-number field, so numbering follows the
+current slide order when slides are reordered or deleted.
 
 Use CLI options to change the output, hosted URL, title, subtitle, project
 selection, or number of images per gallery slide. Run
@@ -24,9 +27,9 @@ in a JSON file and passed with `--config`, for example:
 
 ```json
 {
-  "title": "Reda Elmountassir | Engineering Portfolio",
-  "siteUrl": "https://redaos.netlify.app",
-  "maxProjects": 5,
-  "imagesPerSlide": 2
+	"title": "Reda Elmountassir | Engineering Portfolio",
+	"siteUrl": "https://redaos.netlify.app",
+	"maxProjects": 5,
+	"imagesPerSlide": 2
 }
 ```

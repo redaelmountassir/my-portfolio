@@ -7,6 +7,17 @@ import pptxgen from "pptxgenjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
+const MASTER_NAME = "PORTFOLIO_MASTER";
+const THEME = {
+	background: "FFFFFF",
+	accent: "2563EB",
+	rule: "D1D5DB",
+	text: "1F2937",
+	muted: "666666",
+	link: "0563C1",
+	headingFont: "Aptos Display",
+	bodyFont: "Aptos",
+};
 const CONFIG_KEYS = new Set([
 	"output",
 	"siteUrl",
@@ -321,35 +332,110 @@ async function resolveShowcaseImages(projects, assetsDir) {
 
 function addHyperlink(slide, text, url, options) {
 	slide.addText([{ text, options: { hyperlink: { url } } }], {
-		color: "0563C1",
-		underline: { color: "0563C1" },
+		color: THEME.link,
+		underline: { color: THEME.link },
 		...options,
 	});
 }
 
-function addFooter(slide, siteUrl, slideNumber) {
-	slide.addText(`Engineering portfolio  |  ${slideNumber}`, {
-		x: 0.6,
-		y: 7.12,
-		w: 5.5,
-		h: 0.18,
-		fontSize: 9,
-		color: "666666",
-		margin: 0,
-	});
-	addHyperlink(slide, siteUrl, siteUrl, {
-		x: 7.15,
-		y: 7.08,
-		w: 5.55,
-		h: 0.22,
-		fontSize: 9,
-		align: "right",
-		margin: 0,
+function definePortfolioMaster(pptx, siteUrl) {
+	pptx.theme = {
+		headFontFace: THEME.headingFont,
+		bodyFontFace: THEME.bodyFont,
+	};
+	pptx.defineSlideMaster({
+		title: MASTER_NAME,
+		background: { color: THEME.background },
+		objects: [
+			{
+				rect: {
+					x: 0,
+					y: 0,
+					w: 13.333,
+					h: 0.12,
+					fill: { color: THEME.accent },
+					line: { color: THEME.accent },
+				},
+			},
+			{
+				line: {
+					x: 0.6,
+					y: 7,
+					w: 12.1,
+					h: 0,
+					line: { color: THEME.rule, width: 1 },
+				},
+			},
+			{
+				text: {
+					text: "Engineering portfolio",
+					options: {
+						x: 0.6,
+						y: 7.08,
+						w: 4,
+						h: 0.2,
+						fontFace: THEME.bodyFont,
+						fontSize: 9,
+						color: THEME.muted,
+						margin: 0,
+					},
+				},
+			},
+			{
+				text: {
+					text: "Page",
+					options: {
+						x: 5.45,
+						y: 7.08,
+						w: 0.7,
+						h: 0.22,
+						fontFace: THEME.bodyFont,
+						fontSize: 9,
+						color: THEME.muted,
+						align: "right",
+						margin: 0,
+					},
+				},
+			},
+			{
+				text: {
+					text: siteUrl,
+					options: {
+						x: 7.15,
+						y: 7.08,
+						w: 5.55,
+						h: 0.22,
+						fontFace: THEME.bodyFont,
+						fontSize: 9,
+						color: THEME.link,
+						underline: { color: THEME.link },
+						hyperlink: { url: siteUrl },
+						align: "right",
+						margin: 0,
+					},
+				},
+			},
+		],
+		slideNumber: {
+			x: 6.2,
+			y: 7.08,
+			w: 0.8,
+			h: 0.22,
+			fontFace: THEME.bodyFont,
+			fontSize: 9,
+			color: THEME.muted,
+			align: "left",
+			margin: 0,
+		},
 	});
 }
 
+function addPortfolioSlide(pptx) {
+	return pptx.addSlide({ masterName: MASTER_NAME });
+}
+
 function addCover(pptx, hero, options) {
-	const slide = pptx.addSlide();
+	const slide = addPortfolioSlide(pptx);
 	slide.addText(options.title ?? `${hero.kicker} — ${hero.title}`, {
 		x: 0.8,
 		y: 2.15,
@@ -357,6 +443,7 @@ function addCover(pptx, hero, options) {
 		h: 0.9,
 		fontSize: 34,
 		bold: true,
+		color: THEME.text,
 		margin: 0,
 	});
 	slide.addText(options.subtitle ?? hero.line ?? "", {
@@ -379,7 +466,7 @@ function addCover(pptx, hero, options) {
 }
 
 function addProjectSlide(pptx, project) {
-	const slide = pptx.addSlide();
+	const slide = addPortfolioSlide(pptx);
 	const { data } = project;
 	slide.addText(project.title, {
 		x: 0.6,
@@ -388,6 +475,7 @@ function addProjectSlide(pptx, project) {
 		h: 0.58,
 		fontSize: 26,
 		bold: true,
+		color: THEME.text,
 		margin: 0,
 	});
 
@@ -416,6 +504,7 @@ function addProjectSlide(pptx, project) {
 		w: 12,
 		h: 3.9,
 		fontSize: 17,
+		color: THEME.text,
 		margin: 0.08,
 		valign: "top",
 		fit: "shrink",
@@ -434,9 +523,8 @@ function addProjectSlide(pptx, project) {
 }
 
 function addGallerySlides(pptx, project, images, imagesPerSlide) {
-	const slides = [];
 	for (let start = 0; start < images.length; start += imagesPerSlide) {
-		const slide = pptx.addSlide();
+		const slide = addPortfolioSlide(pptx);
 		const pageImages = images.slice(start, start + imagesPerSlide);
 		const columns = Math.min(2, pageImages.length);
 		const rows = Math.ceil(pageImages.length / columns);
@@ -455,6 +543,7 @@ function addGallerySlides(pptx, project, images, imagesPerSlide) {
 			h: 0.58,
 			fontSize: 26,
 			bold: true,
+			color: THEME.text,
 			margin: 0,
 		});
 
@@ -488,9 +577,7 @@ function addGallerySlides(pptx, project, images, imagesPerSlide) {
 				fit: "shrink",
 			});
 		});
-		slides.push(slide);
 	}
-	return slides;
 }
 
 async function generateDeck(hero, projects, imagesByProject, options) {
@@ -499,25 +586,23 @@ async function generateDeck(hero, projects, imagesByProject, options) {
 	pptx.author = hero.kicker || "Engineering Portfolio";
 	pptx.subject = "Engineering portfolio";
 	pptx.title = options.title ?? `${hero.kicker} — ${hero.title}`;
-
-	const slides = [addCover(pptx, hero, options)];
-	for (const project of projects) {
-		slides.push(addProjectSlide(pptx, project));
-		slides.push(
-			...addGallerySlides(
-				pptx,
-				project,
-				imagesByProject.get(project.slug) ?? [],
-				options.imagesPerSlide ?? 2,
-			),
-		);
-	}
-	slides.forEach((slide, index) =>
-		addFooter(slide, options.siteUrl, index + 1),
-	);
+	definePortfolioMaster(pptx, options.siteUrl);
 
 	const outputPath = path.resolve(process.cwd(), options.output);
 	await mkdir(path.dirname(outputPath), { recursive: true });
+	const imagesPerSlide = options.imagesPerSlide ?? 2;
+
+	addCover(pptx, hero, options);
+	for (const project of projects) {
+		addProjectSlide(pptx, project);
+		addGallerySlides(
+			pptx,
+			project,
+			imagesByProject.get(project.slug) ?? [],
+			imagesPerSlide,
+		);
+	}
+
 	await pptx.writeFile({ fileName: outputPath });
 	return outputPath;
 }
