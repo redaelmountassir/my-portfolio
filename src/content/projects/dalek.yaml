@@ -36,6 +36,15 @@ showcases:
     - src: christmas_dalek.jpg
       alt: The Dalek is displayed on the museum floor during the holiday season.
       caption: Dalek on the museum floor during the holiday season
+    - src: dalek_internals.jpg
+      alt: Internal components of the dalek.
+      caption: Internal components of the dalek, with the two independent control systems visible and remote nearby
     - src: misc.jpg
       alt: The reigning champion battlebot and an R2-D2 frame are shown side by side.
       caption: The reigning champion battlebot (left) and R2-D2 frame (right)
+    - src: r2d2_internals.jpg
+      alt: Internal components of the R2-D2.
+      caption: Internal components of the R2-D2
+    - src: battlebot_internals.jpg
+      alt: Internal components of the battlebot.
+      caption: Internal components of the battlebot
