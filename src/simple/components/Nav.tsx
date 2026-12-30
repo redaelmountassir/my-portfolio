@@ -65,6 +65,22 @@ const Nav = ({ active }: { active: SectionId }) => {
 						{isMobile ? "Launch" : "Launch RedaOS"}
 					</span>
 				</a>
+				<a
+					href="https://drive.google.com/file/d/1S--1RySAfN2BJ1_3Q7xiMVn9sLUAk-L_/view?usp=sharing"
+					target="_blank"
+					rel="noreferrer"
+					className="group border-r-2 border-white-primary px-4 py-2.5 transition ease-steps-10 hover:bg-white-primary hover:text-black-primary focus-visible:bg-white-primary focus-visible:text-black-primary"
+				>
+					<span
+						aria-hidden
+						className="opacity-0 transition ease-steps-10 group-hover:opacity-100"
+					>
+						{"> "}
+					</span>
+					<span className="relative inline-block -translate-x-6 transition ease-steps-10 group-hover:translate-x-0">
+						{isMobile ? "Slides" : "Slides Format"}
+					</span>
+				</a>
 				<Dropdown
 					className="border-r-2 border-white-primary px-4 py-2.5 transition ease-steps-10 hover:bg-white-primary hover:text-black-primary focus-visible:bg-white-primary focus-visible:text-black-primary"
 					dClassName="z-40 w-72 border-t-2 divide-y-2 divide-white-primary"
