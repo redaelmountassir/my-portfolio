@@ -33,6 +33,7 @@ function checkVisibility(window: WindowData | undefined): string {
 		case "Contact":
 			return "phone";
 		case "PDFReader":
+		case "SlidesViewer":
 		case "TextEditor":
 			return "pen";
 		case "MediaViewer":

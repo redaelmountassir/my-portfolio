@@ -43,6 +43,8 @@ export const getInitialBounds = (type: WindowType): [Point, Dimensions] => {
 			);
 		case "PDFReader":
 			return centeredBounds(400, 600);
+		case "SlidesViewer":
+			return centeredBounds(900, 500);
 		case "MediaViewer":
 			return centeredBounds(900, window.innerHeight - 200);
 		case "TextEditor":

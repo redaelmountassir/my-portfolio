@@ -18,6 +18,11 @@ const InitialSystem: Directory = {
 							value: textEditorContent.aboutText,
 						},
 						{ name: "resume", ext: "pdf" },
+						{
+							name: "projects",
+							ext: "pptx",
+							value: "https://drive.google.com/file/d/1S--1RySAfN2BJ1_3Q7xiMVn9sLUAk-L_/preview",
+						},
 						{ name: "Contact", ext: "exe" },
 						{ name: "Simple Site", ext: "exe" },
 						{

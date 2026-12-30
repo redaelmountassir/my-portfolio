@@ -2,6 +2,7 @@ import { lazy, useContext } from "react";
 import Console from "../apps/Console";
 import FileExplorer from "../apps/FileExplorer";
 import PDFReader from "../apps/PDFReader";
+import SlidesViewer from "../apps/SlidesViewer";
 import SimpleBrowser from "../apps/SimpleBrowser";
 import Virus from "../apps/Virus";
 import { InternalWindowDataContext } from "./windowContext";
@@ -23,6 +24,8 @@ const WindowBody = () => {
 			return <SimpleBrowser />;
 		case "PDFReader":
 			return <PDFReader />;
+		case "SlidesViewer":
+			return <SlidesViewer />;
 		case "MediaViewer":
 			return <MediaViewer />;
 		case "TextEditor":

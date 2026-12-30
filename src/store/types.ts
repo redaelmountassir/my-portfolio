@@ -5,13 +5,21 @@ import { z } from "zod";
 z.config({ jitless: true });
 
 export type SystemObject = Directory | File;
-export type FileExtension = "pdf" | "txt" | "png" | "mp4" | "exe" | "mys";
+export type FileExtension =
+	| "pdf"
+	| "pptx"
+	| "txt"
+	| "png"
+	| "mp4"
+	| "exe"
+	| "mys";
 export type WindowType =
 	| "FileExplorer"
 	| "Console"
 	| "Contact"
 	| "SimpleBrowser"
 	| "PDFReader"
+	| "SlidesViewer"
 	| "TextEditor"
 	| "MediaViewer"
 	| "Virus"

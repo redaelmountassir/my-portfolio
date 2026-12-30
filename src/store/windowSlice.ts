@@ -25,6 +25,8 @@ const pickWindowType = (sysObj: SystemObject): WindowType => {
 			return "MediaViewer";
 		case "pdf":
 			return "PDFReader";
+		case "pptx":
+			return "SlidesViewer";
 		case "txt":
 			return "TextEditor";
 		case "mys":
